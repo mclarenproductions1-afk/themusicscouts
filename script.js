@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", function () {
         note.className = "form-status form-note";
         form.appendChild(note);
       }
-      note.textContent = "Sign-ups aren't switched on yet — thanks for your patience while we get set up.";
+      note.textContent = "You can't sign up yet, thanks for your patience while we get set up.";
     });
   });
 
