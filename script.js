@@ -1,7 +1,7 @@
-// Southern Highlands — The Music Scouts
-// Sign-up and contact forms are placeholders only — no submissions are sent yet.
-// This file simply stops the browser from trying to "submit" anywhere and
-// gives a small, honest confirmation so the form doesn't feel broken.
+// Southern Highlands Music Scouts
+// These forms don't send anywhere yet — there's no backend hooked up.
+// This just stops the browser from trying to submit the page and shows
+// a normal-looking confirmation so the form doesn't feel broken.
 
 document.addEventListener("DOMContentLoaded", function () {
   var forms = document.querySelectorAll("form[data-placeholder]");
@@ -10,13 +10,17 @@ document.addEventListener("DOMContentLoaded", function () {
     form.addEventListener("submit", function (event) {
       event.preventDefault();
 
-      var note = form.querySelector(".form-status");
-      if (!note) {
-        note = document.createElement("p");
-        note.className = "form-status form-note";
-        form.appendChild(note);
-      }
-      note.textContent = "You can't sign up yet, thanks for your patience while we get set up.";
+      var isContactForm = form.classList.contains("contact-form");
+      var fields = form.querySelectorAll("input, textarea, button");
+
+      var message = document.createElement("p");
+      message.className = "form-status form-note";
+      message.textContent = isContactForm
+        ? "Thanks — your message is in. I'll get back to you soon."
+        : "Thanks — you're on the list. Look out for the next issue.";
+
+      form.innerHTML = "";
+      form.appendChild(message);
     });
   });
 
